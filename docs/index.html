@@ -2,1038 +2,499 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ragul | Java Full Stack Developer</title>
+    <meta name="description"
+        content="Ragul is a Java Full Stack Developer from Madurai with 1+ year of experience in Java, Spring Boot, REST APIs, OracleDB and JavaScript.">
+    <meta name="theme-color" content="#0a0d1f">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
 
-    <script
-        src="https://kit.fontawesome.com/fb424f4ba2.js"
-        crossorigin="anonymous">
-    </script>
-
+    <script src="https://kit.fontawesome.com/fb424f4ba2.js" crossorigin="anonymous" defer></script>
+    <script src="script.js" defer></script>
 </head>
-
 
 <body>
 
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- =====================================================
-                         HEADER
-    ====================================================== -->
+    <!-- ================= NAVIGATION ================= -->
+    <header class="topbar">
+        <a class="brand" href="#header">Ragul</a>
 
-    <div id="header">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidemenu">
+            <span class="sr-only">Menu</span>
+            <span class="bars" aria-hidden="true"></span>
+        </button>
 
-        <nav>
-
+        <nav aria-label="Main">
             <ul id="sidemenu">
-
-                <li>
-                    <a href="#header">HOME</a>
-                </li>
-
-                <li>
-                    <a href="#about">ABOUT</a>
-                </li>
-
-                <li>
-                    <a href="#internship">INTERNSHIP</a>
-                </li>
-
-                <li>
-                    <a href="#portfolio">CERTIFICATION</a>
-                </li>
-
-                <li>
-                    <a href="#contact">CONTACT</a>
-                </li>
-
-                <i
-                    class="fa-solid fa-xmark"
-                    onclick="closemenu()">
-                </i>
-
+                <li><a href="#header">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#internship">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#portfolio">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
-
-
-            <i
-                class="fa-solid fa-bars"
-                onclick="openmenu()">
-            </i>
-
         </nav>
+    </header>
 
+    <main id="main">
 
-        <div class="header-text">
+        <!-- ================= HERO ================= -->
+        <section id="header" class="hero">
+            <div class="container hero-grid">
 
-            <h1>
-                Hi, I'm <span>Ragul</span>
-                <br>
-                From Madurai
-            </h1>
+                <div class="hero-copy">
+                    <h1>Hi, I'm Ragul.</h1>
+                    <p class="hero-role">Java Full Stack Developer from Madurai</p>
+                    <p class="hero-text">
+                        I build and maintain web applications end to end, from Spring Boot
+                        REST APIs and OracleDB queries to the JavaScript on screen.
+                    </p>
 
-            <h4>
-                Java Full Stack Developer
-            </h4>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="Ragul_Resume.pdf" download>
+                            <i class="fa-solid fa-download" aria-hidden="true"></i> Download Resume
+                        </a>
+                        <a class="btn btn-ghost" href="#contact">Contact Me</a>
+                    </div>
 
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-                           ABOUT
-    ====================================================== -->
-
-    <div id="about">
-
-        <div class="container">
-
-            <div class="row">
-
-
-                <!-- PROFILE IMAGE -->
-
-                <div class="about-col-1">
-
-                    <img
-                        src="photo/desktop-view.JPG"
-                        alt="Ragul profile photo">
-
+                    <div class="socials">
+                        <a href="https://www.linkedin.com/in/ragul-a-v-63a95728a/" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                        <!-- Add your GitHub profile here (also in Contact and Footer):
+                        <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i></a> -->
+                        <a href="mailto:rahul030504@gmail.com" aria-label="Email">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        </a>
+                        <a href="tel:+918825609165" aria-label="Phone">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
 
+                <!-- Request trace: a visual of how a request moves through the stack -->
+                <div class="trace glass">
+                    <div class="trace-head">
+                        <code>GET /api/developers/ragul</code>
+                        <button type="button" id="send-request">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i> Send request
+                        </button>
+                    </div>
 
-                <!-- ABOUT CONTENT -->
+                    <ol class="trace-path">
+                        <li><span class="node"></span><b>Browser</b><small>JavaScript, AJAX</small></li>
+                        <li><span class="node"></span><b>Controller</b><small>Spring MVC, REST</small></li>
+                        <li><span class="node"></span><b>Service</b><small>Spring Boot</small></li>
+                        <li><span class="node"></span><b>Repository</b><small>Spring Data JPA, Hibernate</small></li>
+                        <li><span class="node"></span><b>Database</b><small>OracleDB</small></li>
+                    </ol>
 
-                <div class="about-col-2">
+                    <div class="trace-response">
+                        <span class="status" role="status">200 OK</span>
+<pre><code>{
+  <em>"name"</em>: "Ragul",
+  <em>"role"</em>: "Java Full Stack Developer",
+  <em>"city"</em>: "Madurai",
+  <em>"experience"</em>: "1+ year"
+}</code></pre>
+                    </div>
+                </div>
 
-                    <h1 class="sub-tittle">
-                        About Me
-                    </h1>
+            </div>
+        </section>
 
+        <!-- ================= ABOUT ================= -->
+        <section id="about" class="section">
+            <div class="container about-grid">
 
+                <figure class="portrait reveal" data-fallback="R">
+                    <img src="photo/desktop-view.JPG" alt="Ragul profile photo" loading="lazy">
+                </figure>
+
+                <div class="reveal">
+                    <h2 class="section-title">About me</h2>
+
+                    <p class="lead">
+                        I am a Java Full Stack Developer with 1+ year of professional experience
+                        in developing and maintaining web applications using Java, Spring Boot,
+                        Spring MVC, Hibernate, Spring Data JPA, REST APIs, OracleDB, and JavaScript.
+                    </p>
                     <p>
-                        I am a Java Full Stack Developer with 1+
-                        year of professional experience in developing
-                        and maintaining web applications using Java,
-                        Spring Boot, Spring MVC, Hibernate,
-                        Spring Data JPA, REST APIs, OracleDB,
-                        and JavaScript.
+                        I have experience in developing RESTful APIs, implementing CRUD operations,
+                        integrating databases, writing SQL queries, debugging application issues,
+                        and testing APIs using Postman. I also have experience working with Git,
+                        Maven, Linux, Thymeleaf, AJAX, and microservices-based applications.
                     </p>
 
-                    <br>
-
-
+                    <h3>Where I'm heading</h3>
                     <p>
-                        I have experience in developing RESTful APIs,
-                        implementing CRUD operations, integrating
-                        databases, writing SQL queries, debugging
-                        application issues, and testing APIs using
-                        Postman. I also have experience working with
-                        Git, Maven, Linux, Thymeleaf, AJAX, and
-                        microservices-based applications.
-                    </p>
-
-                    <br>
-
-
-                    <p>
-                        I enjoy solving programming problems,
-                        learning new technologies, and building
-                        scalable and maintainable applications.
-                        I am currently strengthening my knowledge
-                        of Spring Security, JWT, automated testing,
+                        I enjoy solving programming problems, learning new technologies, and
+                        building scalable and maintainable applications. I am currently
+                        strengthening my knowledge of Spring Security, JWT, automated testing,
                         Docker, and microservices architecture.
                     </p>
 
+                    <h3>Areas of interest</h3>
+                    <ul class="chips">
+                        <li>Full-Stack Web Development</li>
+                        <li>Front-End Development</li>
+                        <li>Backend Development</li>
+                        <li>Web Development</li>
+                        <li>REST API Development</li>
+                        <li>Microservices</li>
+                    </ul>
+                </div>
 
+            </div>
+        </section>
 
-                    <!-- =================================================
-                                TAB BUTTONS
-                    ================================================== -->
+        <!-- ================= SKILLS ================= -->
+        <section id="skills" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">Technical skills</h2>
 
-                    <div class="tab-tittles">
+                <div class="filters reveal" role="group" aria-label="Filter skills">
+                    <button type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
+                    <button type="button" data-filter="frontend" aria-pressed="false">Frontend</button>
+                    <button type="button" data-filter="data" aria-pressed="false">Data</button>
+                    <button type="button" data-filter="devops" aria-pressed="false">Cloud and DevOps</button>
+                    <button type="button" data-filter="tools" aria-pressed="false">Testing and tools</button>
+                </div>
 
-                        <p
-                            class="tab-links active-link"
-                            onclick="opentab('Skills', this)">
-                            Skills
-                        </p>
+                <div class="skill-grid">
 
-
-                        <p
-                            class="tab-links"
-                            onclick="opentab('education', this)">
-                            Education
-                        </p>
-
-
-                        <p
-                            class="tab-links"
-                            onclick="opentab('Area', this)">
-                            Areas of Interest
-                        </p>
-
-                    </div>
-
-
-
-                    <!-- =================================================
-                                  SKILLS TAB
-                    ================================================== -->
-
-                    <div
-                        class="tab-contents active-tab"
-                        id="Skills">
-
-
-                        <h2>
-                            <span>Frontend Development</span>
-                        </h2>
-
-                        <ul>
-
-                            <li>HTML5</li>
-
-                            <li>CSS3</li>
-
-                            <li>JavaScript</li>
-
-                            <li>Thymeleaf</li>
-
-                            <li>AJAX</li>
-
-                            <li>Angular (Basic)</li>
-
+                    <article class="card skill-card wide reveal" data-category="backend">
+                        <h3><i class="fa-brands fa-java" aria-hidden="true"></i> Backend development</h3>
+                        <ul class="tiles">
+                            <li><i class="fa-brands fa-java" aria-hidden="true"></i>Java</li>
+                            <li><i class="fa-solid fa-leaf" aria-hidden="true"></i>Spring Boot</li>
+                            <li><i class="fa-solid fa-cubes" aria-hidden="true"></i>Microservices</li>
+                            <li><i class="fa-solid fa-sitemap" aria-hidden="true"></i>Spring MVC</li>
+                            <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Spring Data JPA</li>
+                            <li><i class="fa-solid fa-link" aria-hidden="true"></i>Hibernate</li>
+                            <li><i class="fa-solid fa-right-left" aria-hidden="true"></i>RESTful APIs</li>
                         </ul>
+                    </article>
 
-                        <br>
-
-
-
-                        <h2>
-                            <span>Backend Development</span>
-                        </h2>
-
-                        <ul>
-
-                            <li>Java</li>
-
-                            <li>Spring Boot</li>
-
-                            <li>Spring MVC</li>
-
-                            <li>Spring Data JPA</li>
-
-                            <li>Hibernate</li>
-
-                            <li>RESTful APIs</li>
-
-                            <li>Microservices</li>
-
-                        </ul>
-
-                        <br>
-
-
-
-                        <h2>
-                            <span>Databases</span>
-                        </h2>
-
-                        <ul>
-
-                            <li>OracleDB</li>
-
-                            <li>MySQL</li>
-
-                            <li>MongoDB</li>
-
+                    <article class="card skill-card reveal" data-category="data">
+                        <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Databases</h3>
+                        <ul class="chips">
+                            <li>Oracle Database (OracleDB)</li>
                             <li>SQL</li>
-
+                            <li>MySQL</li>
+                            <li>MongoDB</li>
                         </ul>
+                    </article>
 
-                        <br>
+                    <article class="card skill-card reveal" data-category="frontend">
+                        <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Frontend development</h3>
+                        <ul class="chips">
+                            <li><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular (Basic)</li>
+                            <li><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</li>
+                            <li><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5</li>
+                            <li><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> CSS3</li>
+                            <li>Thymeleaf</li>
+                            <li>AJAX</li>
+                        </ul>
+                    </article>
 
+                    <article class="card skill-card reveal" data-category="devops">
+                        <h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud and DevOps</h3>
+                        <ul class="chips">
+                            <li><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
+                            <li><i class="fa-solid fa-dharmachakra" aria-hidden="true"></i> Kubernetes</li>
+                            <li><i class="fa-brands fa-aws" aria-hidden="true"></i> AWS</li>
+                            <li><i class="fa-brands fa-linux" aria-hidden="true"></i> Linux</li>
+                        </ul>
+                    </article>
 
-
-                        <h2>
-                            <span>API & Testing Tools</span>
-                        </h2>
-
-                        <ul>
-
+                    <article class="card skill-card reveal" data-category="tools">
+                        <h3><i class="fa-solid fa-vial" aria-hidden="true"></i> API and testing tools</h3>
+                        <ul class="chips">
                             <li>Postman</li>
-
                             <li>Swagger / OpenAPI</li>
-
                             <li>Burp Suite (Basic)</li>
-
                         </ul>
+                    </article>
 
-                        <br>
-
-
-
-                        <h2>
-                            <span>Development Tools</span>
-                        </h2>
-
-                        <ul>
-
-                            <li>Git</li>
-
-                            <li>GitHub</li>
-
+                    <article class="card skill-card full reveal" data-category="tools">
+                        <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Development and design tools</h3>
+                        <ul class="chips">
+                            <li><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git</li>
+                            <li><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</li>
                             <li>Maven</li>
-
-                            <li>Linux</li>
-
                             <li>VS Code</li>
-
                             <li>Spring Tool Suite</li>
-
+                            <li><i class="fa-brands fa-figma" aria-hidden="true"></i> Figma</li>
                         </ul>
-
-                        <br>
-
-
-
-                        <h2>
-                            <span>Design</span>
-                        </h2>
-
-                        <ul>
-
-                            <li>Figma</li>
-
-                        </ul>
-
-                    </div>
-
-
-
-                    <!-- =================================================
-                               EDUCATION TAB
-                    ================================================== -->
-
-                    <div
-                        class="tab-contents"
-                        id="education">
-
-
-                        <h2>
-                            <span>
-                                B.E. Computer Science and Engineering
-                            </span>
-                        </h2>
-
-                        <ul>
-
-                            <li>
-                                Sethu Institute of Technology
-                            </li>
-
-                        </ul>
-
-                        <br>
-
-
-                        <h2>
-                            <span>Diploma</span>
-                        </h2>
-
-                        <ul>
-
-                            <li>
-                                K. L. Nagaswamy Polytechnic College
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-
-
-                    <!-- =================================================
-                            AREAS OF INTEREST TAB
-                    ================================================== -->
-
-                    <div
-                        class="tab-contents"
-                        id="Area">
-
-                        <ul>
-
-                            <li>
-                                Full-Stack Web Development
-                            </li>
-
-                            <li>
-                                Front-End Development
-                            </li>
-
-                            <li>
-                                Backend Development
-                            </li>
-
-                            <li>
-                                Web Development
-                            </li>
-
-                            <li>
-                                REST API Development
-                            </li>
-
-                            <li>
-                                Microservices
-                            </li>
-
-                        </ul>
-
-                    </div>
+                    </article>
 
                 </div>
+            </div>
+        </section>
+
+        <!-- ================= EXPERIENCE + INTERNSHIPS ================= -->
+        <section id="internship" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">Experience</h2>
+
+                <ol class="timeline">
+                    <li class="reveal">
+                        <article class="card">
+                            <h3>Java Full Stack Developer</h3>
+                            <!-- Add your company name and dates here, for example:
+                            <p class="meta">Company name, Month Year to present</p> -->
+                            <p class="meta">1+ year of professional experience</p>
+                            <ul class="bullets">
+                                <li>Develop and maintain web applications with Java, Spring Boot, Spring MVC, Hibernate and Spring Data JPA.</li>
+                                <li>Build RESTful APIs and implement CRUD operations.</li>
+                                <li>Integrate databases, including OracleDB, and write SQL queries.</li>
+                                <li>Debug application issues and test APIs with Postman.</li>
+                                <li>Work with Git, Maven, Linux, Thymeleaf, AJAX and microservices-based applications.</li>
+                            </ul>
+                        </article>
+                    </li>
+
+                    <li class="reveal">
+                        <article class="card intern">
+                            <div>
+                                <h3>Programming with Arduino Uno</h3>
+                                <p class="meta">Internship</p>
+                            </div>
+                            <button type="button" class="thumb" data-view data-title="Internship certificate: Programming with Arduino Uno">
+                                <img src="certificate/IOT-Aurdino.jpg" alt="Arduino internship certificate" loading="lazy">
+                                <span>View certificate</span>
+                            </button>
+                        </article>
+                    </li>
+
+                    <li class="reveal">
+                        <article class="card intern">
+                            <div>
+                                <h3>Programming with Raspberry Pi</h3>
+                                <p class="meta">Internship</p>
+                            </div>
+                            <button type="button" class="thumb" data-view data-title="Internship certificate: Programming with Raspberry Pi">
+                                <img src="certificate/Rasberry%20Pi.jpg" alt="Raspberry Pi internship certificate" loading="lazy">
+                                <span>View certificate</span>
+                            </button>
+                        </article>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ================= PROJECTS ================= -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">Projects</h2>
+
+                <!-- To add GitHub or demo links, paste this inside a project's .project-links:
+                     <a href="REPO-URL" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source code</a>
+                     <a href="DEMO-URL" target="_blank" rel="noopener noreferrer">Live demo</a> -->
+
+                <div class="project-grid">
+                    <article class="card project reveal">
+                        <div class="project-art art-chat" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="project-body">
+                            <h3>ChatBot in Banking Server</h3>
+                            <p>A college project that I presented and was recognized for innovation.</p>
+                            <ul class="chips">
+                                <li>Chatbot</li>
+                                <li>Banking</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="#portfolio">See the certificate</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-art art-site" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Personal portfolio website</h3>
+                            <p>This site: a responsive single-page portfolio with a contact form that saves messages to Google Sheets through Apps Script.</p>
+                            <ul class="chips">
+                                <li>HTML5</li>
+                                <li>CSS3</li>
+                                <li>JavaScript</li>
+                                <li>Google Apps Script</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="#header">Back to the top</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EDUCATION ================= -->
+        <section id="education" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">Education</h2>
+
+                <div class="edu-grid">
+                    <article class="card edu reveal">
+                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                        <h3>B.E. Computer Science and Engineering</h3>
+                        <p>Sethu Institute of Technology</p>
+                    </article>
+                    <article class="card edu reveal">
+                        <i class="fa-solid fa-school" aria-hidden="true"></i>
+                        <h3>Diploma</h3>
+                        <p>K. L. Nagaswamy Polytechnic College</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CERTIFICATIONS ================= -->
+        <section id="portfolio" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">Certifications</h2>
+
+                <div class="cert-grid">
+
+                    <button type="button" class="card cert reveal" data-view data-title="Exploring Python from Scratch">
+                        <span class="cert-img"><img src="certificate/Python%20form%20Scratch.png" alt="Python from Scratch certificate" loading="lazy"></span>
+                        <b>Certificate for Course Completion</b>
+                        <span>Exploring Python from Scratch at Rajalakshmi University through online learning</span>
+                    </button>
+
+                    <button type="button" class="card cert reveal" data-view data-title="Microsoft Azure Cloud Computing">
+                        <span class="cert-img"><img src="certificate/Microsoft%20Azure%20Cloud%20Computing.jpg" alt="Microsoft Azure Cloud Computing certificate" loading="lazy"></span>
+                        <b>Certificate for Completion</b>
+                        <span>Empowering learning by mastering Azure Cloud Computing on campus for future technology endeavors</span>
+                    </button>
+
+                    <button type="button" class="card cert reveal" data-view data-title="Python Full Stack">
+                        <span class="cert-img"><img src="certificate/Python%20Fullstack.jpg" alt="Python Full Stack certificate" loading="lazy"></span>
+                        <b>Certificate for Course Completion</b>
+                        <span>From campus to code: exploring Python Full Stack projects in a dynamic internship experience</span>
+                    </button>
+
+                    <button type="button" class="card cert reveal" data-view data-title="ChatBot in Banking Server">
+                        <span class="cert-img"><img src="certificate/ChatBot%20In%20Banking%20Server.jpg" alt="ChatBot in Banking Server presentation certificate" loading="lazy"></span>
+                        <b>Certificate of Presentation</b>
+                        <span>Recognized for innovation: presenting the "ChatBot in Banking Server" project at my college</span>
+                    </button>
+
+                    <button type="button" class="card cert reveal" data-view data-title="Rotaract Club">
+                        <span class="cert-img"><img src="certificate/Rotaract%20Club.jpg" alt="Rotaract Club certificate" loading="lazy"></span>
+                        <b>Certificate for Rotaract Club</b>
+                        <span>Joined the Rotaract Club as a member during college years</span>
+                    </button>
+
+                    <button type="button" class="card cert reveal" data-view data-title="Relay">
+                        <span class="cert-img"><img src="certificate/Relay.jpg" alt="Relay certificate" loading="lazy"></span>
+                        <b>Certificate of Merit</b>
+                        <span>Achieved 4th place in relay during my diploma years</span>
+                    </button>
+
+                    <button type="button" class="card cert reveal" data-view data-title="Yoga Day">
+                        <span class="cert-img"><img src="certificate/yoga%20day.jpg" alt="Yoga Day participation certificate" loading="lazy"></span>
+                        <b>Certificate of Participation</b>
+                        <span>Received a Participation Certificate in Yoga Day during school years</span>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section id="contact" class="section">
+            <div class="container contact-grid">
+
+                <div class="reveal">
+                    <h2 class="section-title">Contact me</h2>
+                    <p class="lead">Hiring for a Java or full stack role? Send me a message.</p>
+
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            <a href="mailto:rahul030504@gmail.com">rahul030504@gmail.com</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <a href="tel:+918825609165">+91 88256 09165</a>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                            <a href="https://www.linkedin.com/in/ragul-a-v-63a95728a/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+                        </li>
+                        <!-- <li><i class="fa-brands fa-github" aria-hidden="true"></i>
+                             <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">GitHub profile</a></li> -->
+                    </ul>
+
+                    <a class="btn btn-ghost" href="Ragul_Resume.pdf" download>Download CV</a>
+                </div>
+
+                <!-- The textarea must stay on one line so that it starts empty -->
+                <form class="glass reveal" method="POST" name="submit-to-google-sheet">
+                    <label for="name">Your name</label>
+                    <input id="name" type="text" name="name" autocomplete="name" required>
+
+                    <label for="email">Your email</label>
+                    <input id="email" type="email" name="email" autocomplete="email" required>
+
+                    <label for="message">Your message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+
+                    <button type="submit" class="btn btn-primary">Send message</button>
+                    <p class="form-status" role="status"></p>
+                </form>
 
             </div>
+        </section>
+    </main>
 
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-                         INTERNSHIP
-    ====================================================== -->
-
-    <div id="internship">
-
-        <div class="container">
-
-            <h1 class="sub-tittle">
-                Internship
-            </h1>
-
-
-            <div class="services-list">
-
-
-                <!-- Arduino -->
-
-                <div class="work">
-
-                    <img
-                        src="certificate/IOT-Aurdino.jpg"
-                        alt="Arduino internship certificate">
-
-                    <div class="layer">
-
-                        <h3>
-                            Internship Certificate
-                        </h3>
-
-                        <p>
-                            Programming with Arduino Uno
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Raspberry Pi -->
-
-                <div class="work">
-
-                    <img
-                        src="certificate/Rasberry Pi.jpg"
-                        alt="Raspberry Pi internship certificate">
-
-                    <div class="layer">
-
-                        <h3>
-                            Internship Certificate
-                        </h3>
-
-                        <p>
-                            Programming with Raspberry Pi
-                        </p>
-
-                    </div>
-
-                </div>
-
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container footer-row">
+            <p>Copyright © RAGUL</p>
+            <div class="socials">
+                <a href="https://www.linkedin.com/in/ragul-a-v-63a95728a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:rahul030504@gmail.com" aria-label="Email">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+                <a href="tel:+918825609165" aria-label="Phone">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                </a>
             </div>
-
+            <a href="#header">Back to top</a>
         </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-                       CERTIFICATIONS
-    ====================================================== -->
-
-    <div id="portfolio">
-
-        <div class="container">
-
-            <h1 class="sub-tittle">
-                Certifications
-            </h1>
-
-
-            <div class="work-list">
-
-
-                <!-- Python -->
-
-                <div class="work">
-
-                    <img
-                        src="certificate/Python form Scratch.png"
-                        alt="Python from Scratch certificate">
-
-                    <div class="layer">
-
-                        <p>
-                            Certificate for Course Completion
-                        </p>
-
-                        <h3>
-                            Exploring Python from Scratch at
-                            Rajalakshmi University through
-                            online learning
-                        </h3>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- ChatBot -->
-
-                <div class="work">
-
-                    <img
-                        src="certificate/ChatBot In Banking Server.jpg"
-                        alt="ChatBot in Banking Server presentation certificate">
-
-                    <div class="layer">
-
-                        <p>
-                            Certificate of Presentation
-                        </p>
-
-                        <h3>
-                            Recognized for innovation:
-                            presenting the "ChatBot in Banking Server"
-                            project at my college
-                        </h3>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Azure -->
-
-                <div class="work">
-
-                    <img
-                        src="certificate/Microsoft Azure Cloud Computing.jpg"
-                        alt="Microsoft Azure Cloud Computing certificate">
-
-                    <div class="layer">
-
-                        <p>
-                            Certificate for Completion
-                        </p>
-
-                        <h3>
-                            Empowering learning by mastering
-                            Azure Cloud Computing on campus
-                            for future technology endeavors
-                        </h3>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Python Full Stack -->
-
-                <div class="work">
-
-                    <img
-                        src="certificate/Python Fullstack.jpg"
-                        alt="Python Full Stack certificate">
-
-                    <div class="layer">
-
-                        <p>
-                            Certificate for Course Completion
-                        </p>
-
-                        <h3>
-                            From campus to code:
-                            exploring Python Full Stack projects
-                            in a dynamic internship experience
-                        </h3>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Rotaract -->
-
-                <div class="work">
-
-                    <img
-                        src="certificate/Rotaract Club.jpg"
-                        alt="Rotaract Club certificate">
-
-                    <div class="layer">
-
-                        <p>
-                            Certificate for Rotaract Club
-                        </p>
-
-                        <h3>
-                            Joined the Rotaract Club as a member
-                            during college years
-                        </h3>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Relay -->
-
-                <div class="work">
-
-                    <img
-                        src="certificate/Relay.jpg"
-                        alt="Relay certificate">
-
-                    <div class="layer">
-
-                        <p>
-                            Certificate of Merit
-                        </p>
-
-                        <h3>
-                            Achieved 4th place in relay
-                            during my diploma years
-                        </h3>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Yoga -->
-
-                <div class="work">
-
-                    <img
-                        src="certificate/yoga day.jpg"
-                        alt="Yoga Day participation certificate">
-
-                    <div class="layer">
-
-                        <p>
-                            Certificate of Participation
-                        </p>
-
-                        <h3>
-                            Received a Participation Certificate
-                            in Yoga Day during school years
-                        </h3>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+    </footer>
+
+    <!-- ================= CERTIFICATE VIEWER ================= -->
+    <dialog class="viewer" aria-labelledby="viewer-title">
+        <div class="viewer-head">
+            <h2 id="viewer-title"></h2>
+            <button type="button" class="viewer-close" aria-label="Close">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
         </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-                           CONTACT
-    ====================================================== -->
-
-    <div id="contact">
-
-        <div class="container">
-
-            <div class="row">
-
-
-                <!-- ================= CONTACT INFORMATION ================= -->
-
-                <div class="contact-left">
-
-                    <h1 class="sub-tittle">
-                        Contact Me
-                    </h1>
-
-
-                    <!-- Email -->
-
-                    <p>
-
-                        <i class="fa-solid fa-paper-plane"></i>
-
-                        <a
-                            href="mailto:rahul030504@gmail.com">
-                            rahul030504@gmail.com
-                        </a>
-
-                    </p>
-
-
-                    <!-- Phone -->
-
-                    <p>
-
-                        <i class="fa-solid fa-phone"></i>
-
-                        <a
-                            href="tel:+918825609165">
-                            +91 88256 09165
-                        </a>
-
-                    </p>
-
-
-                    <!-- LinkedIn -->
-
-                    <div class="social-icons">
-
-                        <a
-                            href="https://www.linkedin.com/in/ragul-a-v-63a95728a/"
-                            target="_blank"
-                            rel="noopener noreferrer">
-
-                            <i
-                                class="fa-brands fa-linkedin">
-                            </i>
-
-                        </a>
-
-                    </div>
-
-
-                    <!-- CV -->
-
-                    <a
-                        href="Ragul_Resume.pdf"
-                        download
-                        class="btn btn2">
-
-                        Download CV
-
-                    </a>
-
-                </div>
-
-
-
-                <!-- ================= CONTACT FORM ================= -->
-
-                <div class="contact-right">
-
-                    <form
-                        method="POST"
-                        name="submit-to-google-sheet">
-
-
-                        <input
-                            type="text"
-                            name="name"
-                            placeholder="Your Name"
-                            autocomplete="name"
-                            required>
-
-
-                        <input
-                            type="email"
-                            name="email"
-                            placeholder="Your Email"
-                            autocomplete="email"
-                            required>
-
-
-                        <textarea
-                            name="message"
-                            rows="6"
-                            placeholder="Your Message"
-                            required>
-                        </textarea>
-
-
-                        <button
-                            type="submit"
-                            class="btn btn2">
-
-                            Submit
-
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- ================= COPYRIGHT ================= -->
-
-        <div class="copyright">
-
-            <p>
-                Copyright © RAGUL
-            </p>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-                         JAVASCRIPT
-    ====================================================== -->
-
-
-    <!-- ================= TAB SCRIPT ================= -->
-
-    <script>
-
-        const tablinks =
-            document.getElementsByClassName(
-                "tab-links"
-            );
-
-
-        const tabcontents =
-            document.getElementsByClassName(
-                "tab-contents"
-            );
-
-
-        function opentab(tabname, element) {
-
-            for (
-                let tablink of tablinks
-            ) {
-
-                tablink.classList.remove(
-                    "active-link"
-                );
-
-            }
-
-
-            for (
-                let tabcontent of tabcontents
-            ) {
-
-                tabcontent.classList.remove(
-                    "active-tab"
-                );
-
-            }
-
-
-            element.classList.add(
-                "active-link"
-            );
-
-
-            document
-                .getElementById(tabname)
-                .classList.add("active-tab");
-
-        }
-
-    </script>
-
-
-
-    <!-- ================= MOBILE MENU ================= -->
-
-    <script>
-
-        const sidemenu =
-            document.getElementById(
-                "sidemenu"
-            );
-
-
-        function openmenu() {
-
-            sidemenu.style.right = "0";
-
-        }
-
-
-        function closemenu() {
-
-            sidemenu.style.right = "-200px";
-
-        }
-
-    </script>
-
-
-
-    <!-- =====================================================
-                  GOOGLE SHEETS CONTACT FORM
-    ====================================================== -->
-
-    <script>
-
-        /*
-         * IMPORTANT:
-         *
-         * Replace the URL below with the URL
-         * from:
-         *
-         * Google Apps Script
-         * → Deploy
-         * → Manage deployments
-         * → Web app
-         *
-         * The URL MUST end with /exec
-         */
-
-        const scriptURL =
-            "https://script.google.com/macros/s/AKfycbyJpCUGIr8MDjbWZB8E33Bbv1JnTDBIlP7ao4izwIiSyejrQgYFXnERv-3gLlG1Oic3/exec";
-
-
-        const form =
-            document.forms[
-                "submit-to-google-sheet"
-            ];
-
-
-        form.addEventListener(
-            "submit",
-            function (e) {
-
-                e.preventDefault();
-
-
-                const submitButton =
-                    form.querySelector(
-                        "button[type='submit']"
-                    );
-
-
-                submitButton.disabled = true;
-
-                submitButton.innerText =
-                    "Sending...";
-
-
-                /*
-                 * no-cors is used because the
-                 * portfolio may be running from
-                 * VS Code Live Preview / another
-                 * origin.
-                 */
-
-                fetch(scriptURL, {
-
-                    method: "POST",
-
-                    body: new FormData(form),
-
-                    mode: "no-cors"
-
-                })
-
-
-                .then(function () {
-
-                    /*
-                     * With no-cors, the browser
-                     * does not allow JavaScript
-                     * to read Google's response.
-                     *
-                     * If fetch resolves, we treat
-                     * the request as submitted.
-                     */
-
-                    alert(
-                        "Message sent successfully!"
-                    );
-
-
-                    form.reset();
-
-                })
-
-
-                .catch(function (error) {
-
-                    console.error(
-                        "Form submission error:",
-                        error
-                    );
-
-
-                    alert(
-                        "Unable to send your message. " +
-                        "Please try again."
-                    );
-
-                })
-
-
-                .finally(function () {
-
-                    submitButton.disabled =
-                        false;
-
-                    submitButton.innerText =
-                        "Submit";
-
-                });
-
-            }
-        );
-
-    </script>
-
+        <img alt="">
+    </dialog>
 
 </body>
 
